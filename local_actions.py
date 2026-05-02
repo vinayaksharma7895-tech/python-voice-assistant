@@ -1,15 +1,55 @@
 from functions import speechtx
+from weather_service import get_weather
 
-# ---------- Calculator ----------
+
+#  Calculator
+
+
 def calculate(expression):
-    try:
-        result = eval(expression)
-        speechtx(f"The result is {result}")
-    except:
-        speechtx("Invalid expression")
 
-# ---------- Weather (example using Open-Meteo) ----------
-def speak_weather(location="Shamli"):
-    # Placeholder, replace with your Open-Meteo code if desired
-    # For simplicity, we give a fake response here
-    speechtx(f"The weather in {location} is sunny, 31 degrees Celsius.")
+    try:
+
+        expression = expression.lower()
+
+        replacements = {
+            "plus": "+",
+            "add": "+",
+
+            "minus": "-",
+            "subtract": "-",
+
+            "multiplied by": "*",
+            "multiply by": "*",
+            "multiply": "*",
+            "times": "*",
+            "into": "*",
+            "x": "*",
+
+            "divided by": "/",
+            "divide by": "/",
+            "divide": "/",
+            "divided": "/"
+        }
+
+        for word, symbol in replacements.items():
+            expression = expression.replace(word, symbol)
+
+        print("FINAL EXPRESSION:", expression)
+
+        result = eval(expression)
+
+        speechtx(f"The result is {result}")
+
+    except Exception as e:
+
+        print(e)
+
+        speechtx("Invalid expression")
+#  Weather
+def speak_weather(location="delhi"):
+    if not location.strip():
+        location = "delhi"
+    report = get_weather(location)
+    print(report)
+    speechtx(report)
+

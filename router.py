@@ -13,7 +13,7 @@ def route(command: str):
         return ("search", command.replace("search", "").strip())
     elif "youtube" in command:
         return ("youtube", command.replace("youtube", "").strip())
-    elif "calculate" in command:
+    elif("calculate" in command or any(op in command for op in ["+", "-", "*", "/"])):
         return ("calculate", command.replace("calculate", "").strip())
     elif "weather" in command:
         return ("weather", command.replace("weather", "").strip())

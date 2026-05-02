@@ -3,16 +3,21 @@ import speech_recognition as sr
 import datetime
 import pyjokes
 import os
+import time
 
-# ---------- TTS ----------
-engine = pyttsx3.init()
-engine.setProperty("rate", 130)
+#        TTS
 
 def speechtx(text):
+    print ("Speaking:",text)
+    engine = pyttsx3.init('sapi5')
+    voices = engine.getProperty('voices')
+    engine.setProperty('voice', voices[0].id)
+    engine.setProperty("rate", 130)
+
     engine.say(text)
     engine.runAndWait()
 
-# ---------- Speech to Text ----------
+#  Speech to Text
 recognizer = sr.Recognizer()
 
 def sptext():
@@ -22,12 +27,13 @@ def sptext():
             recognizer.adjust_for_ambient_noise(source, duration=0.3)
             audio = recognizer.listen(source)  # BLOCKS until user speaks
         print(" Processing...")
+        time.sleep(0.3)
         return recognizer.recognize_google(audio, language="en-IN")
     except:
         print(" Could not understand")
         return None
 
-# ---------- Notes ----------
+# notes
 NOTE_FILE = "assistant_notes.txt"
 
 def write_note(text=None):
@@ -50,12 +56,13 @@ def read_note():
     else:
         speechtx("No notes found.")
 
-# ---------- Time ----------
+# Time
 def tell_time():
+    print("Time function called")
     now = datetime.datetime.now()
     speechtx(f"The time is {now.hour}:{now.minute}")
 
-# ---------- Joke ----------
+#  Joke
 def tell_joke():
     joke = pyjokes.get_joke(language='en', category='all')
     speechtx(joke)

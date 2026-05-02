@@ -39,11 +39,10 @@ def get_weather(city_name: str = "delhi") -> str:
 
         response = responses[0]
         current = response.Current()
-        temp = current.Variables(0).Value()
-        humidity = current.Variables(1).Value()
-        rain = current.Variables(2).Value()
-        wind = current.Variables(3).Value()
-
+        temp = round(current.Variables(0).Value(), 1)
+        humidity = round(current.Variables(1).Value(), 1)
+        rain = round(current.Variables(2).Value(), 1)
+        wind = round(current.Variables(3).Value(), 1)
         return (f"{city_name.capitalize()} weather: "
                 f"Temperature {temp}°C, "
                 f"Humidity {humidity}%, "

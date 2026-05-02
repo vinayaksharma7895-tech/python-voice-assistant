@@ -6,17 +6,23 @@ from memory import memory, save_memory
 from router import route
 
 
+
+
 def main():
     speechtx("Hi, I am your assistant Peter. How can I help you?")
 
     while True:
-        command = sptext()  # blocks until user speaks
+        command = sptext()                # blocks until user speaks
+        print(command)
         if not command:
             continue
 
         command = command.lower().strip()
+        print ("command:", command)
 
         action, data = route(command)
+        print ("action:", action)
+        print ("data:", data)
 
         if action == "time":
             tell_time()
