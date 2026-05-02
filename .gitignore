@@ -1,0 +1,7 @@
+api.env
+venv/
+__pycache__/
+.cache/
+assistant_memory.json
+assistant_notes.txt
+
